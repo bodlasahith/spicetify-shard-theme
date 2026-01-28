@@ -7,6 +7,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap');
 
 :root {
+  /* Glass Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.35);
+  --glass-shadow: rgba(0, 0, 0, 0.35);
+  
+  /* Legacy shard variables */
   --shard-blur: blur(24px) saturate(180%);
   --shard-border-radius: 12px;
   --shard-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -24,7 +31,6 @@
   --shard-crack-hue-secondary: 10;
   --shard-crack-saturation: 85%;
   --shard-crack-lightness: 55%;
-    --shard-blur: blur(32px) saturate(160%);
   
   /* Shard fragment hues for floating animation */
   --shard-hue-primary: 260;
@@ -42,6 +48,38 @@
 }
 
 /* ====================================
+   LIQUID GLASS SURFACE TOKEN (APPLE-LIKE)
+   ==================================== */
+
+.liquid-glass {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+
+  box-shadow:
+    0 10px 30px var(--glass-shadow),
+    inset 1px 1px 0 var(--glass-highlight);
+
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.45),
+    rgba(255,255,255,0) 45%
+  );
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ====================================
    GLASSMORPHISM BASE
    ==================================== */
 
@@ -50,41 +88,22 @@
   background: var(--spice-background) !important;
 }
 
-/* Main panels with glass effect */
+/* Remove glass from structural containers */
 .Root__main-view,
 .Root__LeftSideBar_Id,
-.Root__now-playing-bar,
-.Root__right-sidebar
-.Root__nav-bar {
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--shard-border-radius);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+.Root__right-sidebar,
+.Root__nav-bar,
+.Root__now-playing-bar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none;
+  box-shadow: none;
 }
-
-    backdrop-filter: blur(32px) saturate(160%);
-    -webkit-backdrop-filter: blur(32px) saturate(160%);
-    background: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08);
 
 .Root__main-view {
   margin: 8px;
   margin-left: 0;
 }
-
-/* Now playing bar glass effect */
-    background: rgba(20, 20, 37, 0.02) !important;
-  backdrop-filter: var(--shard-blur);
-  background: rgba(20, 20, 37, 0.05) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
-}
-
-    backdrop-filter: blur(20px) saturate(150%);
-    background: rgba(255, 255, 255, 0.02) !important;
-   ==================================== */
 
 .shard-bg {
   position: fixed;
@@ -95,8 +114,6 @@
   overflow: hidden;
 }
 
-    backdrop-filter: blur(12px) saturate(130%);
-    background: rgba(255, 255, 255, 0.01) !important;
 .shard-glow-layer {
   position: absolute;
   inset: 0;
@@ -109,12 +126,13 @@
 
 .shard {
   position: absolute;
-    backdrop-filter: blur(40px) saturate(160%);
-    background: rgba(20, 20, 37, 0.8) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+  background: linear-gradient(135deg,
     hsla(var(--shard-hue-primary), 80%, 60%, 0.14),
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     hsla(var(--shard-hue-secondary), 90%, 55%, 0.04)
-  );
+  ), rgba(20, 20, 37, 0.8) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   clip-path: polygon(
     0% 0%,
     80% 10%,
@@ -173,15 +191,22 @@
    ANGULAR SHARD ACCENTS
    ==================================== */
 
-/* Playlist cards with angular cut effect */
-.main-card-card {
+/* ====================================
+   CARDS (PLAYLISTS, SHELVES)
+   ==================================== */
+
+.main-card-card,
+.main-entityHeader-container {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 18px;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.35),
+    inset 1px 1px 0 var(--glass-highlight);
+  transition: transform 0.25s ease;
   position: relative;
-  background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: var(--shard-transition);
   overflow: hidden;
 }
 
@@ -203,10 +228,9 @@
   animation: shimmer 2s infinite;
 }
 
-.main-card-card:hover {
+.main-card-card:hover,
+.main-entityHeader-container:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(88, 101, 242, 0.2);
-  border-color: rgba(88, 101, 242, 0.3);
 }
 
 @keyframes shimmer {
@@ -240,56 +264,58 @@
    IRIDESCENT HIGHLIGHTS
    ==================================== */
 
-/* Progress bar with glow */
-.playback-bar,
-.playback-progressbar {
-  box-shadow: var(--shard-glow);
-  border-radius: 4px;
+/* ====================================
+   SLIDERS & PROGRESS BARS
+   ==================================== */
+
+.playback-progressbar,
+.volume-bar__slider-container {
+  background: rgba(255,255,255,0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 999px !important;
 }
 
-.playback-progressbar-isPlaying {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 10px rgba(0, 217, 255, 0.3); }
-  50% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.6); }
+.progress-bar__slider,
+.volume-bar__slider {
+  background: rgba(255,255,255,0.9) !important;
+  box-shadow: 0 0 12px rgba(255,255,255,0.6);
 }
 
 /* Buttons with glass and glow */
-/* Buttons with minimal styling */
+/* ====================================
+   BUTTONS & CLICKABLES
+   ==================================== */
+
 button,
+[class*="Button-button"],
 .main-playButton-button,
 .main-playPauseButton-button {
-  background: transparent !important;
-  border: 1px solid rgba(88, 101, 242, 0.2);
-  border-radius: 8px;
-  transition: var(--shard-transition);
-  position: relative;
-  overflow: hidden;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 999px;
+  box-shadow:
+    0 10px 30px var(--glass-shadow),
+    inset 1px 1px 0 var(--glass-highlight);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
 button:hover,
+[class*="Button-button"]:hover,
 .main-playButton-button:hover,
 .main-playPauseButton-button:hover {
-  background: rgba(88, 101, 242, 0.1) !important;
-  border-color: rgba(88, 101, 242, 0.4);
-  transform: translateY(-1px);
+  background: rgba(255,255,255,0.12) !important;
+  transform: translateY(-2px);
 }
 
-/* Play button special treatment */
-.main-playPauseButton-button,
-.main-playButton-button {
-  background: linear-gradient(135deg, 
-    var(--spice-button) 0%, 
-    var(--spice-button-active) 100%
-  ) !important;
-  border: none;
-}
-
-.main-playPauseButton-button:hover,
-.main-playButton-button:hover {
-  transform: scale(1.05);
+button:active,
+[class*="Button-button"]:active,
+.main-playButton-button:active,
+.main-playPauseButton-button:active {
+  transform: scale(0.96);
 }
 
 /* ====================================
@@ -308,18 +334,26 @@ button:hover,
   background: transparent !important;
 }
 
-/* Search bar with glass effect */
+/* ====================================
+   INPUTS / SEARCH
+   ==================================== */
+
+input,
+textarea,
 .x-searchInput-searchInputInput {
-  backdrop-filter: blur(16px);
-  background: rgba(26, 26, 46, 0.5) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  transition: var(--shard-transition);
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 999px;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 1px 1px 0 var(--glass-highlight);
+  transition: background 0.2s ease;
 }
 
+input:focus,
+textarea:focus,
 .x-searchInput-searchInputInput:focus {
-  background: rgba(26, 26, 46, 0.8) !important;
-  border-color: rgba(88, 101, 242, 0.5);
+  background: rgba(255,255,255,0.12) !important;
 }
 
 /* ====================================
@@ -370,17 +404,19 @@ button:hover,
    TRACK LIST REFINEMENTS
    ==================================== */
 
-/* Track rows with subtle glass */
+/* ====================================
+   TRACK ROWS (LIGHT, NOT GLASS)
+   ==================================== */
+
 .main-trackList-trackListRow {
-  backdrop-filter: blur(12px) saturate(130%);
-  background: rgba(255, 255, 255, 0.01) !important;
+  background: rgba(255,255,255,0.02) !important;
+  backdrop-filter: none !important;
   border-radius: 6px;
-  transition: var(--shard-transition);
+  transition: background 0.2s ease;
 }
 
 .main-trackList-trackListRow:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(255,255,255,0.06) !important;
 }
 
 .main-trackList-trackListRow.main-trackList-active,
@@ -393,18 +429,22 @@ button:hover,
    CONTEXT MENUS & MODALS
    ==================================== */
 
+.GenericModal,
 .main-contextMenu-menu,
 .main-trackCreditsModal-container,
-.GenericModal {
-  backdrop-filter: blur(48px) saturate(160%);
-  background: rgba(20, 20, 37, 0.75) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--shard-border-radius);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+.Popover {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-radius: 18px;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 1px 1px 0 var(--glass-highlight);
 }
 
 .main-contextMenu-menuItem:hover {
-  background: rgba(88, 101, 242, 0.2) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
   border-radius: 6px;
 }
 
