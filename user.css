@@ -1,0 +1,930 @@
+/* ====================================
+  SHARD THEME - Crystalline Glass Aesthetic
+  A premium glassmorphism theme with sharp,
+  angular accents and iridescent highlights
+  ==================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap');
+
+:root {
+  --shard-blur: blur(24px) saturate(180%);
+  --shard-border-radius: 12px;
+  --shard-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shard-glow: 0 0 20px rgba(88, 101, 242, 0.3);
+  --shard-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  --shard-shimmer: linear-gradient(135deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 100%);
+  --shard-heading-gradient: linear-gradient(120deg, #8ab4ff 0%, #9b59b6 35%, #00d9ff 70%, #7289ff 100%);
+  --shard-heading-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  
+  /* Theme-specific crack color hues (set by JS based on color scheme) */
+  --shard-crack-hue-primary: 350;
+  --shard-crack-hue-secondary: 10;
+  --shard-crack-saturation: 85%;
+  --shard-crack-lightness: 55%;
+    --shard-blur: blur(32px) saturate(160%);
+  
+  /* Shard fragment hues for floating animation */
+  --shard-hue-primary: 260;
+  --shard-hue-secondary: 200;
+  
+  /* Font variables */
+  --font-family: 'Space Grotesk', 'Circular', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-header: 'Unbounded', 'Space Grotesk', sans-serif;
+  --font-size: 14px;
+  --font-size-lyrics: 32px;
+  --font-size-multiplier-header: 3.5;
+  --font-weight: 500;
+  --font-weight-bold: 700;
+  --line-height: 1.6;
+}
+
+/* ====================================
+   GLASSMORPHISM BASE
+   ==================================== */
+
+/* Main container with frosted background */
+.Root__top-container {
+  background: var(--spice-background) !important;
+}
+
+/* Main panels with glass effect */
+.Root__main-view,
+.Root__LeftSideBar_Id,
+.Root__now-playing-bar,
+.Root__right-sidebar
+.Root__nav-bar {
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--shard-border-radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+    backdrop-filter: blur(32px) saturate(160%);
+    -webkit-backdrop-filter: blur(32px) saturate(160%);
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+.Root__main-view {
+  margin: 8px;
+  margin-left: 0;
+}
+
+/* Now playing bar glass effect */
+    background: rgba(20, 20, 37, 0.02) !important;
+  backdrop-filter: var(--shard-blur);
+  background: rgba(20, 20, 37, 0.05) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+}
+
+    backdrop-filter: blur(20px) saturate(150%);
+    background: rgba(255, 255, 255, 0.02) !important;
+   ==================================== */
+
+.shard-bg {
+  position: fixed;
+  inset: 0;
+    background: rgba(255, 255, 255, 0.01) !important;
+    backdrop-filter: blur(20px) saturate(150%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+    backdrop-filter: blur(12px) saturate(130%);
+    background: rgba(255, 255, 255, 0.01) !important;
+.shard-glow-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* ====================================
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 0, 0, 0.3);
+    font-weight: 600 !important;
+   ==================================== */
+
+.shard {
+  position: absolute;
+    backdrop-filter: blur(40px) saturate(160%);
+    background: rgba(20, 20, 37, 0.8) !important;
+    hsla(var(--shard-hue-primary), 80%, 60%, 0.14),
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    hsla(var(--shard-hue-secondary), 90%, 55%, 0.04)
+  );
+  clip-path: polygon(
+    0% 0%,
+    80% 10%,
+    100% 40%,
+    65% 100%,
+    10% 85%,
+    0% 30%
+  );
+  filter: blur(0.4px);
+  opacity: 0.55;
+  animation: shardFloat ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes shardFloat {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-24px) scale(1.04);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+}
+
+/* ====================================
+   LIGHT PULSES (GLOW EFFECTS)
+   ==================================== */
+
+.shard-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    hsla(var(--shard-hue-secondary), 100%, 65%, 0.18),
+    transparent 70%
+  );
+  filter: blur(90px);
+  animation: glowPulse 14s ease-in-out infinite;
+  opacity: 0.35;
+}
+
+@keyframes glowPulse {
+  0% { transform: scale(0.85); opacity: 0.2; }
+  50% { transform: scale(1.1); opacity: 0.45; }
+  100% { transform: scale(0.85); opacity: 0.25; }
+}
+
+/* ====================================
+   ANGULAR SHARD ACCENTS
+   ==================================== */
+
+/* Playlist cards with angular cut effect */
+.main-card-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--shard-transition);
+  overflow: hidden;
+}
+
+.main-card-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--shard-shimmer);
+  opacity: 0;
+  transition: var(--shard-transition);
+  pointer-events: none;
+}
+
+.main-card-card:hover::before {
+  opacity: 1;
+  animation: shimmer 2s infinite;
+}
+
+.main-card-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(88, 101, 242, 0.2);
+  border-color: rgba(88, 101, 242, 0.3);
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+/* Cover art with angular clip */
+.main-card-card .main-cardImage-image,
+.main-card-card .main-cardImage-imageWrapper {
+  clip-path: polygon(
+    8% 0%, 100% 0%, 100% 92%, 92% 100%, 0% 100%, 0% 8%
+  );
+  transition: var(--shard-transition);
+}
+
+.main-card-card:hover .main-cardImage-image {
+  transform: scale(1.05);
+}
+
+/* Entity header (playlist/album header) with fractured effect */
+.main-entityHeader-image {
+  position: relative;
+  clip-path: polygon(
+    5% 0%, 100% 0%, 100% 95%, 95% 100%, 0% 100%, 0% 5%
+  );
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ====================================
+   IRIDESCENT HIGHLIGHTS
+   ==================================== */
+
+/* Progress bar with glow */
+.playback-bar,
+.playback-progressbar {
+  box-shadow: var(--shard-glow);
+  border-radius: 4px;
+}
+
+.playback-progressbar-isPlaying {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 217, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.6); }
+}
+
+/* Buttons with glass and glow */
+/* Buttons with minimal styling */
+button,
+.main-playButton-button,
+.main-playPauseButton-button {
+  background: transparent !important;
+  border: 1px solid rgba(88, 101, 242, 0.2);
+  border-radius: 8px;
+  transition: var(--shard-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover,
+.main-playButton-button:hover,
+.main-playPauseButton-button:hover {
+  background: rgba(88, 101, 242, 0.1) !important;
+  border-color: rgba(88, 101, 242, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Play button special treatment */
+.main-playPauseButton-button,
+.main-playButton-button {
+  background: linear-gradient(135deg, 
+    var(--spice-button) 0%, 
+    var(--spice-button-active) 100%
+  ) !important;
+  border: none;
+}
+
+.main-playPauseButton-button:hover,
+.main-playButton-button:hover {
+  transform: scale(1.05);
+}
+
+/* ====================================
+   TOP BAR WITH FROSTED GLASS
+   ==================================== */
+
+.main-topBar-background {
+  background: linear-gradient(180deg, 
+    rgba(18, 18, 31, 0.1) 0%, 
+    rgba(18, 18, 31, 0.06) 100%
+  ) !important;
+  backdrop-filter: var(--shard-blur);
+}
+
+.main-topBar-container {
+  background: transparent !important;
+}
+
+/* Search bar with glass effect */
+.x-searchInput-searchInputInput {
+  backdrop-filter: blur(16px);
+  background: rgba(26, 26, 46, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  transition: var(--shard-transition);
+}
+
+.x-searchInput-searchInputInput:focus {
+  background: rgba(26, 26, 46, 0.8) !important;
+  border-color: rgba(88, 101, 242, 0.5);
+}
+
+/* ====================================
+   SIDEBAR ENHANCEMENTS
+   ==================================== */
+
+/* Override opaque library container background */
+.main-yourLibraryX-libraryContainer {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Active nav item with shard highlight */
+.main-yourLibraryX-navLink[aria-current="page"],
+.main-navBar-navBarLink[aria-current="page"] {
+  background: linear-gradient(90deg, 
+    rgba(88, 101, 242, 0.02) 0%, 
+    transparent 100%
+  ) !important;
+  border-left: 3px solid var(--spice-button);
+  position: relative;
+}
+
+.main-yourLibraryX-navLink[aria-current="page"]::before,
+.main-navBar-navBarLink[aria-current="page"]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    var(--spice-button) 50%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 10px var(--spice-button);
+}
+
+/* Playlist items hover */
+.main-yourLibraryX-listItem:hover,
+.main-rootlist-rootlistItemWrapper:hover {
+  background: rgba(88, 101, 242, 0.08) !important;
+  border-radius: 6px;
+}
+
+/* ====================================
+   TRACK LIST REFINEMENTS
+   ==================================== */
+
+/* Track rows with subtle glass */
+.main-trackList-trackListRow {
+  backdrop-filter: blur(12px) saturate(130%);
+  background: rgba(255, 255, 255, 0.01) !important;
+  border-radius: 6px;
+  transition: var(--shard-transition);
+}
+
+.main-trackList-trackListRow:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.main-trackList-trackListRow.main-trackList-active,
+.main-trackList-trackListRow[aria-selected="true"] {
+  background: rgba(88, 101, 242, 0.15) !important;
+  border-left: 2px solid var(--spice-button);
+}
+
+/* ====================================
+   CONTEXT MENUS & MODALS
+   ==================================== */
+
+.main-contextMenu-menu,
+.main-trackCreditsModal-container,
+.GenericModal {
+  backdrop-filter: blur(48px) saturate(160%);
+  background: rgba(20, 20, 37, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--shard-border-radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.main-contextMenu-menuItem:hover {
+  background: rgba(88, 101, 242, 0.2) !important;
+  border-radius: 6px;
+}
+
+/* ====================================
+   SCROLLBARS
+   ==================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 18, 31, 0.3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, 
+    rgba(88, 101, 242, 0.4) 0%, 
+    rgba(0, 217, 255, 0.4) 100%
+  );
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, 
+    rgba(88, 101, 242, 0.6) 0%, 
+    rgba(0, 217, 255, 0.6) 100%
+  );
+}
+
+/* ====================================
+   NOW PLAYING VIEW
+   ==================================== */
+
+/* Large album art in now playing */
+.main-nowPlayingWidget-coverArt .cover-art-image {
+  clip-path: polygon(
+    6% 0%, 100% 0%, 100% 94%, 94% 100%, 0% 100%, 0% 6%
+  );
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.6),
+              0 0 40px rgba(88, 101, 242, 0.2);
+}
+
+/* Small cover art */
+.cover-art {
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cover-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 50%, 
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  pointer-events: none;
+}
+
+/* ====================================
+   ADDITIONAL POLISH
+   ==================================== */
+
+/* Remove default Spotify highlights */
+.main-entityHeader-backgroundColor,
+.main-actionBarBackground-background {
+  background: transparent !important;
+}
+
+.main-entityHeader-overlay {
+  background: linear-gradient(180deg, 
+    rgba(18, 18, 31, 0) 0%, 
+    rgba(18, 18, 31, 0.8) 100%
+  ) !important;
+}
+
+/* Chips/pills with glass */
+.main-chip-chip {
+  backdrop-filter: blur(8px);
+  background: rgba(26, 26, 46, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--shard-transition);
+}
+
+.main-chip-chip:hover {
+  background: rgba(88, 101, 242, 0.2) !important;
+  border-color: rgba(88, 101, 242, 0.3);
+}
+
+/* Volume slider */
+.volume-bar__slider-container {
+  background: rgba(168, 178, 209, 0.2) !important;
+}
+
+.volume-bar__slider {
+  background: linear-gradient(90deg, 
+    var(--spice-button) 0%, 
+    var(--spice-play-button) 100%
+  ) !important;
+}
+
+/* Notification */
+.main-snackbar-snackbar {
+  backdrop-filter: blur(40px) saturate(160%);
+  background: rgba(20, 20, 37, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--shard-border-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Text clarity improvements */
+*:not([style*="lyric" i] *, [class*="lyric" i], .main-entityHeader-title) {
+    font-family: var(--font-family) !important;
+    font-size: var(--font-size) !important;
+    font-weight: var(--font-weight) !important;
+    line-height: var(--line-height) !important;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Lyrics styling */
+.lyrics-lyrics-container *,
+.main-nowPlayingView-lyricsContent * {
+    font-family: var(--font-family);
+    font-size: var(--font-size-lyrics);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
+}
+
+/* Enhance text contrast on glass backgrounds */
+.main-type-mestoBold,
+.main-type-canon,
+h1, h2, h3, h4 {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 0, 0, 0.3);
+  font-weight: 600 !important;
+}
+
+/* Entity header titles */
+.main-entityHeader-title h1 {
+    font-family: var(--font-family-header) !important;
+    font-size: calc(
+        var(--font-size) * var(--font-size-multiplier-header)
+    ) !important;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.shard-hero-text {
+  font-family: 'Unbounded', 'Space Grotesk', sans-serif;
+  background: var(--shard-heading-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(139, 92, 246, 0.5)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  animation: shard-hero-glow 5s ease-in-out infinite;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+@keyframes shard-hero-glow {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.4)); }
+  50% { filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.7)); }
+}
+
+/* ====================================
+  STATIC CRACKED BACKGROUND
+   ==================================== */
+
+.shard-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    /* Red pulse glow behind cracks */
+    radial-gradient(ellipse 800px 600px at 30% 40%, rgba(255, 50, 50, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 500px at 70% 60%, rgba(255, 80, 80, 0.1) 0%, transparent 60%),
+    /* Dark blue base */
+    linear-gradient(135deg, #0a1428 0%, #0d1b2a 50%, #051e3e 100%);
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  animation: pulse-red-glow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-red-glow {
+  0% {
+    background: 
+      radial-gradient(ellipse 800px 600px at 30% 40%, rgba(255, 50, 50, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 500px at 70% 60%, rgba(255, 80, 80, 0.02) 0%, transparent 60%),
+      linear-gradient(135deg, #0a1428 0%, #0d1b2a 50%, #051e3e 100%);
+  }
+  50% {
+    background: 
+      radial-gradient(ellipse 800px 600px at 30% 40%, rgba(255, 50, 50, 0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 500px at 70% 60%, rgba(255, 80, 80, 0.2) 0%, transparent 60%),
+      linear-gradient(135deg, #0a1428 0%, #0d1b2a 50%, #051e3e 100%);
+  }
+  100% {
+    background: 
+      radial-gradient(ellipse 800px 600px at 30% 40%, rgba(255, 50, 50, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 500px at 70% 60%, rgba(255, 80, 80, 0.02) 0%, transparent 60%),
+      linear-gradient(135deg, #0a1428 0%, #0d1b2a 50%, #051e3e 100%);
+  }
+}
+
+.shard-bg-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    /* Crack patterns */
+    linear-gradient(110deg, transparent 20%, rgba(255, 80, 80, 0.3) 20.5%, rgba(255, 80, 80, 0.2) 21%, transparent 21.5%),
+    linear-gradient(140deg, transparent 15%, rgba(255, 60, 60, 0.25) 15.5%, rgba(255, 60, 60, 0.15) 16%, transparent 16.5%),
+    linear-gradient(100deg, transparent 30%, rgba(255, 100, 100, 0.2) 30.5%, rgba(255, 100, 100, 0.1) 31%, transparent 31.5%),
+    linear-gradient(125deg, transparent 50%, rgba(255, 70, 70, 0.25) 50.5%, rgba(255, 70, 70, 0.15) 51%, transparent 51.5%),
+    linear-gradient(105deg, transparent 60%, rgba(255, 80, 80, 0.2) 60.5%, rgba(255, 80, 80, 0.1) 61%, transparent 61.5%),
+    linear-gradient(135deg, transparent 25%, rgba(255, 90, 90, 0.3) 25.5%, rgba(255, 90, 90, 0.2) 26%, transparent 26.5%),
+    linear-gradient(115deg, transparent 70%, rgba(255, 50, 50, 0.25) 70.5%, rgba(255, 50, 50, 0.15) 71%, transparent 71.5%),
+    linear-gradient(145deg, transparent 45%, rgba(255, 75, 75, 0.2) 45.5%, rgba(255, 75, 75, 0.1) 46%, transparent 46.5%),
+    linear-gradient(130deg, transparent 35%, rgba(255, 85, 85, 0.25) 35.5%, rgba(255, 85, 85, 0.15) 36%, transparent 36.5%);
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  z-index: -1;
+  animation: pulse-crack-glow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-crack-glow {
+  0% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+
+/* ====================================
+   RANDOMIZED CRACK ELEMENTS (LIGHTWEIGHT)
+   ==================================== */
+
+.glass-crack {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px; /* thin line to represent crack */
+  height: var(--crack-length, 240px);
+  transform-origin: center;
+  /* Red hue varies per crack via CSS var set in JS */
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--crack-color, rgba(255, 80, 80, 0.5)) 50%, 
+    transparent 100%);
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  will-change: opacity;
+  pointer-events: none;
+  animation: crack-pulse var(--crack-duration, 8s) ease-in-out var(--crack-delay, 0s) infinite;
+  z-index: -1;
+}
+
+/* Only animate opacity for low GPU impact */
+@keyframes crack-pulse {
+  0% { opacity: 0.25; }
+  50% { opacity: 0.75; }
+  100% { opacity: 0.25; }
+}
+/* ====================================
+   SHARD UI ELEMENT STYLING
+   Enhanced crystalline design with angular accents
+   ==================================== */
+
+/* Section headers with angular accent */
+.main-shelf-header,
+.main-entityHeader-headerText,
+[class*="HeaderComponent"],
+.main-view-container > section > h1,
+.main-view-container > section > h2 {
+  position: relative;
+  padding-left: 16px;
+}
+
+.main-shelf-header::before,
+.main-entityHeader-headerText::before,
+[class*="HeaderComponent"]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, 
+    var(--spice-button) 0%, 
+    var(--spice-button-active) 50%, 
+    var(--spice-button) 100%);
+  clip-path: polygon(0% 0%, 100% 5%, 100% 95%, 0% 100%);
+  filter: drop-shadow(0 0 8px var(--spice-button));
+}
+
+/* Enhanced grid/list item styling with glass */
+.main-shelf-shelfItem,
+[class*="BoxComponent-group-card"],
+[class*="BoxComponent-group-listRow"] {
+  position: relative;
+  backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--shard-transition);
+  border-radius: 8px;
+}
+
+.main-shelf-shelfItem:hover,
+[class*="BoxComponent-group-card"]:hover,
+[class*="BoxComponent-group-listRow"]:hover {
+  backdrop-filter: blur(20px) saturate(160%);
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Featured section with enhanced glow */
+.main-home-homeHeader {
+  backdrop-filter: blur(16px);
+  background: linear-gradient(135deg, 
+    rgba(88, 101, 242, 0.1) 0%, 
+    rgba(0, 217, 255, 0.08) 100%) !important;
+  border: 1px solid rgba(88, 101, 242, 0.2);
+  border-radius: 16px;
+  box-shadow: var(--shard-glow);
+}
+
+.main-shelf-homeShelfSection {
+  position: relative;
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(135deg, 
+    rgba(88, 101, 242, 0.08) 0%,
+    rgba(0, 217, 255, 0.05) 100%) !important;
+  border: 1px solid rgba(88, 101, 242, 0.15);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+/* Icon enhancements with glow */
+[class*="Icon"],
+svg[class*="icon"],
+.main-globalNav-historyButtonsContainer svg,
+.main-playPauseButton-button svg {
+  transition: filter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[class*="Icon"]:hover,
+svg[class*="icon"]:hover,
+.main-globalNav-historyButtonsContainer svg:hover {
+  filter: drop-shadow(0 0 6px var(--spice-button));
+}
+
+/* Active tab with shard styling */
+.marketplace-tabBar-active,
+[class*="Tab-active"],
+.main-tab-tab:active,
+.main-tab-tab.main-tab-tab--active {
+  position: relative;
+  color: var(--spice-button) !important;
+}
+
+.marketplace-tabBar-active::after,
+[class*="Tab-active"]::after,
+.main-tab-tab--active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--spice-button) 20%, 
+    var(--spice-button) 80%, 
+    transparent 100%);
+  box-shadow: 0 0 12px var(--spice-button);
+}
+
+/* Playlist/Album info section */
+.main-entityHeader-container,
+.main-entityHeader-info {
+  backdrop-filter: blur(8px) !important;
+  background: linear-gradient(135deg,
+    rgba(18, 18, 31, 0.4) 0%,
+    rgba(26, 26, 46, 0.3) 100%) !important;
+}
+
+/* Button enhancements */
+.main-addButton-button,
+.main-moodPlayButton-button,
+[class*="Button-button"] {
+  position: relative;
+  transition: var(--shard-transition);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.main-addButton-button::after,
+.main-moodPlayButton-button::after,
+[class*="Button-button"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    transparent 100%);
+  pointer-events: none;
+}
+
+.main-addButton-button:hover,
+.main-moodPlayButton-button:hover,
+[class*="Button-button"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(88, 101, 242, 0.25);
+}
+
+/* Search input enhancement */
+.main-topBar-searchBar,
+.x-searchInput-searchInputInput {
+  position: relative;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 24px;
+}
+
+.main-topBar-searchBar:focus,
+.x-searchInput-searchInputInput:focus {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Recommendation pill styling */
+.ChipInnerComponent,
+.main-chip-chip,
+[class*="Chip"] {
+  backdrop-filter: blur(16px) saturate(140%);
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px;
+  transition: var(--shard-transition);
+}
+
+.ChipInnerComponent:hover,
+.main-chip-chip:hover,
+[class*="Chip"]:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  transform: scale(1.05);
+}
+
+/* Divider lines with shard aesthetic */
+hr,
+[class*="Divider"],
+.main-shelf-header + div::before {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(88, 101, 242, 0.2) 20%, 
+    rgba(88, 101, 242, 0.2) 80%, 
+    transparent 100%) !important;
+  height: 1px !important;
+}
+
+/* Featured collection box */
+.main-shelf-featuredHubCollection,
+[class*="FeaturedContent"],
+.main-home-featured {
+  position: relative;
+  backdrop-filter: blur(16px);
+  background: linear-gradient(135deg,
+    rgba(88, 101, 242, 0.12) 0%,
+    rgba(0, 217, 255, 0.08) 100%) !important;
+  border: 2px solid rgba(88, 101, 242, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.main-shelf-featuredHubCollection::before,
+[class*="FeaturedContent"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 217, 255, 0.4) 50%, 
+    transparent 100%);
+  z-index: 1;
+}
+
+/* Section spacing */
+.main-view-container > section {
+  margin-bottom: 32px;
+}
