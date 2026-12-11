@@ -1,0 +1,11 @@
+{
+  "name": "Shard",
+  "description": "Glassmorphism theme with animated crystalline shards and four color schemes: Crystal, Obsidian, Aurora and Frost.",
+  "preview": "images/crystal.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": ["https://cdn.jsdelivr.net/gh/bodlasahith/spicetify-shard-theme@main/theme.js"],
+  "authors": [{ "name": "bodlasahith", "url": "https://github.com/bodlasahith" }],
+  "tags": ["glassmorphism", "dark", "light", "animated"]
+}
