@@ -1,6 +1,12 @@
 # Shard
 
-A premium glassmorphism theme with crystalline shards and dynamic background animations. Features theme-aware color systems, luxurious typography, and smooth liquid glass effects.
+A glassmorphism theme for Spotify (via Spicetify): frosted-glass panels over slowly floating crystalline shards, in four color schemes.
+
+![Shard, Crystal scheme](images/crystal.png)
+
+**Install:** Spicetify Marketplace → Themes → **Shard** (once listed), or see [Installation](#installation).
+
+**Technically interesting:** `theme.js` works out which scheme is active by reading the `--spice-button` color Spicetify generates from `color.ini`, then retints the animated background cracks to match, so one stylesheet serves all four schemes.
 
 ## Features
 
@@ -13,7 +19,6 @@ A premium glassmorphism theme with crystalline shards and dynamic background ani
   - **Frost**: Light pastel blues for a frosted aesthetic
 - **Adaptive Animations**: Background cracks pulse with theme-specific hues for cohesive visual experience
 - **Custom Typography**: Premium fonts (Space Grotesk, Unbounded) with gradient text animations
-- **Mouse Parallax**: Smooth parallax effects on background elements that respond to cursor movement
 - **Liquid Glass Opacity**: Consistent transparency hierarchy for improved readability while maintaining visual depth
 
 ## Color Schemes
@@ -40,13 +45,26 @@ Soft pastel blues and light accents. A calming, frosted glass aesthetic perfect 
 
 ## Installation
 
-1. Place the `Shard` folder in your Spicetify themes directory:
-   - **Linux/macOS**: `~/.config/spicetify/Themes/Shard`
-   - **Windows**: `%APPDATA%/spicetify/Themes/Shard`
+### Option A: Spicetify Marketplace
 
-2. Apply the theme:
+Open Marketplace in Spotify → Themes → search **Shard** → Install, then pick a color scheme there. (Pending listing.)
+
+### Option B: manual
+
+1. Clone into your Spicetify Themes folder as `Shard`:
+
    ```bash
-   spicetify config current_theme Shard
+   # Linux/macOS
+   git clone https://github.com/bodlasahith/spicetify-shard-theme.git ~/.config/spicetify/Themes/Shard
+   # Windows (PowerShell)
+   git clone https://github.com/bodlasahith/spicetify-shard-theme.git "$env:APPDATA\spicetify\Themes\Shard"
+   ```
+
+2. Apply it with a color scheme (`Crystal`, `Obsidian`, `Aurora` or `Frost`):
+
+   ```bash
+   spicetify config current_theme Shard color_scheme Crystal
+   spicetify config inject_css 1 replace_colors 1 inject_theme_js 1
    spicetify apply
    ```
 
@@ -54,7 +72,12 @@ Soft pastel blues and light accents. A calming, frosted glass aesthetic perfect 
 
 ### Switching Color Schemes
 
-Edit the `color.ini` file to use different color presets. The active color scheme automatically determines:
+```bash
+spicetify config color_scheme Obsidian
+spicetify apply
+```
+
+You can also edit a scheme's colors in `color.ini`. The active color scheme automatically determines:
 
 - UI accent colors
 - Background shard hues
@@ -89,10 +112,9 @@ Modify the glassmorphism intensity:
 
 ## Performance Notes
 
-- Parallax effects respect `prefers-reduced-motion` system preference
-- Shard count auto-adjusts based on viewport size
-- Animations use `will-change` for optimal GPU rendering
-- Background cracks are throttled and pooled for efficiency
+- Respects the OS "reduce motion" setting (`prefers-reduced-motion`): animations stop
+- Shard count scales with window size (capped at 28)
+- Floating shards use `will-change` for GPU compositing
 
 ## Technical Details
 
@@ -106,7 +128,7 @@ The theme automatically detects the active color scheme by analyzing button colo
 
 ### Background Animations
 
-- **Floating Shards**: Parallax-enabled crystalline fragments with smooth floating animations
+- **Floating Shards**: Crystalline fragments with randomized size, position and slow floating animations
 - **Glass Cracks**: Pulsing fracture patterns that blend theme colors
 - **Glow Layers**: Soft radial gradients for depth and atmosphere
 
@@ -119,11 +141,9 @@ Uses CSS custom properties for centralized font management:
 - Hero text with animated gradients on headings
 - Entity header scaling with line clamping
 
-## Browser Compatibility
+## Compatibility
 
-- **Chrome/Chromium**: Full support
-- **Firefox**: Full support (webkit prefixes included)
-- **Safari**: Full support with `-webkit-` prefixes
+Built for the Spotify desktop app with Spicetify (Spotify's client is Chromium-based).
 
 ## Credits
 

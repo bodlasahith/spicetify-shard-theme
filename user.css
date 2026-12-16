@@ -968,3 +968,15 @@ hr,
 .main-view-container > section {
   margin-bottom: 32px;
 }
+
+/* Respect the OS "reduce motion" setting: stop the floating shards,
+   glows, shimmers and crack pulses (standard reduced-motion reset). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
